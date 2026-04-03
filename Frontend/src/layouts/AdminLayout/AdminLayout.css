@@ -1,0 +1,87 @@
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  background-color: #F1F5F9;
+  overflow: hidden;
+}
+
+.admin-sidebar {
+  width: 260px;
+  background-color: #1E293B; /* Xanh đen */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s;
+}
+
+.sidebar-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background-color: #0F172A;
+  border-bottom: 1px solid #334155;
+}
+
+.sidebar-header h2 {
+  font-size: 20px;
+  color: #38BDF8;
+}
+
+.sidebar-menu {
+  flex: 1;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 20px;
+  color: #CBD5E1;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active {
+  background-color: #334155;
+  color: white;
+  border-left: 4px solid #38BDF8;
+}
+
+.sidebar-menu .logout-btn {
+  margin-top: auto;
+  color: #F87171; /* Đỏ để cảnh báo đăng xuất */
+}
+
+.sidebar-menu .logout-btn:hover {
+  background-color: rgba(248, 113, 113, 0.1);
+  border-left-color: #F87171;
+}
+
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-topbar {
+  height: 60px;
+  background-color: white;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 30px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.admin-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
