@@ -1,163 +1,158 @@
 .schedule-page {
-  background-color: var(--bg-color);
-  min-height: calc(100vh - 300px);
+  background-color: #f7f7f7;
+  padding-bottom: 60px;
+  min-height: calc(100vh - 150px);
 }
 
-.schedule-banner {
-  background: var(--primary);
-  color: white;
-  padding: 40px 0;
-  text-align: center;
+.schedule-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
-.schedule-banner h1 {
-  font-size: 32px;
-  margin-bottom: 15px;
-}
-
-.schedule-banner p {
-  font-size: 16px;
-  opacity: 0.9;
-}
-
-.schedule-content {
-  margin-top: -30px;
-  margin-bottom: 60px;
-}
-
-.schedule-box {
+.schedule-search-box {
+  display: flex;
+  align-items: center;
   background: white;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  padding: 30px;
-}
-
-.schedule-search {
-  margin-bottom: 25px;
-}
-
-.search-input {
-  width: 100%;
-  max-width: 400px;
-  padding: 12px 20px;
-  border: 1px solid var(--border-color);
   border-radius: 30px;
-  font-size: 15px;
+  border: 1px solid #e0e0e0;
+  padding: 5px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.search-input-group {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.search-icon {
+  color: #a0a0a0;
+  font-size: 16px;
+}
+
+.search-input-group input {
+  border: none;
   outline: none;
-  transition: border-color 0.2s;
-}
-
-.search-input:focus {
-  border-color: var(--primary);
-}
-
-.schedule-table-wrapper {
-  overflow-x: auto;
-}
-
-.schedule-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.schedule-table th, .schedule-table td {
-  padding: 15px 20px;
-  text-align: left;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.schedule-table th {
-  background-color: var(--secondary);
-  color: var(--primary-dark);
-  font-weight: 600;
+  flex: 1;
   font-size: 15px;
+  color: #333;
 }
 
-.schedule-table tbody tr:hover {
-  background-color: #fafafa;
+.search-input-group input::placeholder {
+  color: #a0a0a0;
+}
+
+.search-swap-icon {
+  color: #0060C4;
+  font-size: 14px;
+  padding: 0 15px;
+  cursor: pointer;
+}
+
+.schedule-table-header {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 12px;
+  padding: 15px 25px;
+  margin-bottom: 15px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+  border: 1px solid #e6e6e6;
+}
+
+.col-route {
+  flex: 2.5;
+}
+.col-type {
+  flex: 1;
+}
+.col-distance {
+  flex: 1;
+}
+.col-time {
+  flex: 1;
+}
+.col-price {
+  flex: 1;
+  text-align: left;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.schedule-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e6e6e6;
+  padding: 10px 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-row {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #f6f6f6;
+}
+
+.schedule-row:last-child {
+  border-bottom: none;
 }
 
 .route-name {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  font-size: 16px;
+  color: #0060C4;
+  font-size: 15px;
+  font-weight: 400;
 }
 
-.route-name .arrow {
-  color: var(--text-light);
-}
-
-.price-col {
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 16px;
-}
-
-.btn-find-trip {
-  background-color: var(--primary-light);
-  color: white;
-  padding: 8px 15px;
-  border-radius: 4px;
-  font-size: 14px;
+.route-price {
   font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: background 0.2s;
-}
-
-.btn-find-trip:hover {
-  background-color: var(--primary);
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 768px) {
-  .schedule-box {
+  .schedule-search-box {
+    flex-direction: column;
+    border-radius: 12px;
     padding: 15px;
   }
-  .schedule-banner h1 {
-    font-size: 24px;
+  .search-swap-icon {
+    transform: rotate(90deg);
+    padding: 10px 0;
   }
-  
-  /* Convert Table to Cards on Mobile */
-  .schedule-table, .schedule-table tbody, .schedule-table tr, .schedule-table td {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-  }
-  .schedule-table thead {
+  .schedule-table-header {
     display: none;
   }
-  .schedule-table tr {
-    margin-bottom: 20px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-    background: white;
+  .schedule-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    position: relative;
+    padding: 20px 0;
   }
-  .schedule-table td {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    text-align: right;
-    padding: 15px;
-    border-bottom: 1px solid #f0f0f0;
-  }
-  .schedule-table td:last-child {
-    border-bottom: none;
-    justify-content: center;
-    background-color: var(--secondary);
-  }
-  .schedule-table td::before {
-    content: attr(data-label);
-    font-weight: 600;
-    color: var(--primary-dark);
-    text-transform: uppercase;
+  .col-type, .col-distance, .col-time, .col-price {
     font-size: 13px;
-    margin-right: 15px;
+    color: #666;
   }
-  .route-name {
-    justify-content: flex-end;
+  .col-price {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
   }
 }
-

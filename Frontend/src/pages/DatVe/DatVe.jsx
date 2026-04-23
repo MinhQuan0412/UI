@@ -1,23 +1,53 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import './DatVe.css';
+
+const SeatIcon = ({ status }) => {
+  let strokeColor = "#80bfff";
+  let fillColor = "#f1f7fd";
+  if (status === 'sold') {
+    strokeColor = "#cccccc";
+    fillColor = "#e0e0e0";
+  } else if (status === 'selected') {
+    strokeColor = "#004b9b";
+    fillColor = "#0060C4";
+  }
+  return (
+    <svg width="32" height="38" viewBox="0 0 46 56" xmlns="http://www.w3.org/2000/svg" style={{ padding: '2px' }}>
+      <rect x="2" y="18" width="6" height="22" rx="3" fill={fillColor} stroke={strokeColor} strokeWidth="2"/>
+      <rect x="38" y="18" width="6" height="22" rx="3" fill={fillColor} stroke={strokeColor} strokeWidth="2"/>
+      <rect x="8" y="4" width="30" height="38" rx="8" fill={fillColor} stroke={strokeColor} strokeWidth="2"/>
+      <path d="M11 42 v5 a4 4 0 0 0 4 4 h16 a4 4 0 0 0 4 -4 v-5 Z" fill={fillColor} stroke={strokeColor} strokeWidth="2"/>
+    </svg>
+  );
+};
 
 const DatVe = () => {
   const navigate = useNavigate();
-
+  const location = useLocation();
+  const incomingState = location.state || {};
+  const inTrip = incomingState.trip || { price: '300.000đ', timeStart: '19:00', stationStart: 'Miền Tây', stationEnd: 'Đà Lạt' };
+  
   // State
-  const [selectedSeats, setSelectedSeats] = useState([]);
+  const [selectedSeats, setSelectedSeats] = useState(incomingState.selectedSeats || []);
   const [customerInfo, setCustomerInfo] = useState({ hoTen: '', soDienThoai: '', email: '' });
   const [pickupType, setPickupType] = useState('benxe');
   const [dropoffType, setDropoffType] = useState('benxe');
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [activeStep, setActiveStep] = useState(1);
 
-  const pricePerSeat = 300000;
+  // Scroll to top when page loads
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const getNumericPrice = (pStr) => parseFloat(pStr.replace(/[^\d]/g, ''));
+  const pricePerSeat = getNumericPrice(inTrip.price);
   
-  // Fake data for seats
-  const lowerDeck = ['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13','A14','A15','A16','A17','A18'];
-  const upperDeck = ['B01','B02','B03','B04','B05','B06','B07','B08','B09','B10','B11','B12','B13','B14','B15','B16','B17','B18'];
-  const bookedSeats = ['A04','A05','B02','B07'];
+  // Fake data for seats matching the layout
+  const lowerDeck = ['A01', 'empty', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17'];
+  const upperDeck = ['B01', 'empty', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08', 'B09', 'B10', 'B11', 'B12', 'B13', 'B14', 'B15', 'B16', 'B17'];
+  const bookedSeats = ['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13','A14','A15','A16','A17','B01','B02','B03','B04','B05','B06','B08','B09']; // Assuming these are sold based on the mock
 
   const toggleSeat = (seat) => {
     if (bookedSeats.includes(seat)) return;
@@ -61,17 +91,20 @@ const DatVe = () => {
 
   const renderDeck = (deckSeats) => {
     return (
-      <div className="seat-grid">
+      <div className="seat-layout-grid-dv">
         {deckSeats.map((seat, index) => {
+          if (seat === 'empty') return <div key={index} className="seat-unit-dv empty"></div>;
           const isBooked = bookedSeats.includes(seat);
           const isSelected = selectedSeats.includes(seat);
+          const status = isBooked ? 'sold' : isSelected ? 'selected' : 'available';
           return (
             <div 
               key={seat} 
-              className={`seat-box-futa ${isBooked ? 'booked' : ''} ${isSelected ? 'selected' : ''}`}
+              className={`seat-unit-dv ${status}`}
               onClick={() => toggleSeat(seat)}
             >
-              {seat}
+              <SeatIcon status={status} />
+              <span className="seat-label">{seat}</span>
             </div>
           );
         })}
@@ -83,8 +116,18 @@ const DatVe = () => {
     <div className="futa-booking-page">
       {/* Top Banner */}
       <div className="booking-header-banner">
-        <h2>Miền Tây - Tham Quan Đà Lạt</h2>
-        <p>19:00 01/04/2026</p>
+        <h2>{inTrip.stationStart} - Tham Quan {inTrip.stationEnd}</h2>
+        <p>{inTrip.timeStart} Ngày đi: sắp tới</p>
+      </div>
+
+      {/* Booking Stepper */}
+      <div className="booking-stepper-container">
+        <ul className="futa-stepper">
+           <li className={activeStep >= 1 ? 'active' : ''} onClick={() => setActiveStep(1)}><span className="step-num">1</span> CHỌN GHẾ</li>
+           <li className={activeStep >= 2 ? 'active' : ''} onClick={() => setActiveStep(2)}><span className="step-num">2</span> THÔNG TIN KHÁCH HÀNG</li>
+           <li className={activeStep >= 3 ? 'active' : ''} onClick={() => setActiveStep(3)}><span className="step-num">3</span> ĐIỂM ĐÓN/TRẢ</li>
+           <li className={activeStep === 4 ? 'active' : ''} onClick={() => setActiveStep(4)}><span className="step-num">4</span> THANH TOÁN</li>
+        </ul>
       </div>
 
       <div className="booking-content-container">
@@ -92,7 +135,7 @@ const DatVe = () => {
         <div className="booking-left">
           
           {/* Section 1: Chọn ghế */}
-          <div className="booking-section">
+          <div className={`booking-section bb-step-card ${activeStep === 1 ? 'mobile-active' : ''}`}>
             <h3 className="section-title">Chọn ghế</h3>
             <div className="seat-selection-area">
               <div className="decks-container">
@@ -105,16 +148,16 @@ const DatVe = () => {
                   {renderDeck(upperDeck)}
                 </div>
               </div>
-              <div className="seat-legend">
-                <div className="legend-item"><div className="legend-box booked"></div> Đã bán</div>
-                <div className="legend-item"><div className="legend-box available"></div> Còn trống</div>
-                <div className="legend-item"><div className="legend-box selected"></div> Đang chọn</div>
+              <div className="seat-legend-dv">
+                <div className="legend-item"><SeatIcon status="sold" /> Đã bán</div>
+                <div className="legend-item"><SeatIcon status="available" /> Còn trống</div>
+                <div className="legend-item"><SeatIcon status="selected" /> Đang chọn</div>
               </div>
             </div>
           </div>
 
           {/* Section 2: Thông tin khách hàng */}
-          <div className="booking-section passenger-section">
+          <div className={`booking-section passenger-section bb-step-card ${activeStep === 2 ? 'mobile-active' : ''}`}>
             <h3 className="section-title">Thông tin khách hàng</h3>
             <div className="passenger-info-area">
               <div className="passenger-form">
@@ -145,7 +188,7 @@ const DatVe = () => {
           </div>
 
           {/* Section 3: Thông tin đón trả */}
-          <div className="booking-section location-section">
+          <div className={`booking-section location-section bb-step-card ${activeStep === 3 ? 'mobile-active' : ''}`}>
             <h3 className="section-title">Thông tin đón trả &nbsp;<span>(i)</span></h3>
             <div className="location-area">
               <div className="location-box">
@@ -175,8 +218,8 @@ const DatVe = () => {
           </div>
         </div>
 
-        {/* Right Column */}
-        <div className="booking-right">
+        {/* Right Column / Step 4 */}
+        <div className={`booking-right bb-step-card ${activeStep === 4 ? 'mobile-active' : ''}`}>
           
           {/* Summary Box */}
           <div className="summary-box">
@@ -186,11 +229,11 @@ const DatVe = () => {
             <div className="summary-body">
               <div className="summary-row">
                 <span>Tuyến xe</span>
-                <strong>Miền Tây - Đà Lạt</strong>
+                <strong>{inTrip.stationStart} - {inTrip.stationEnd}</strong>
               </div>
               <div className="summary-row">
                 <span>Thời gian xuất bến</span>
-                <strong>19:00 01/04/2026</strong>
+                <strong>{inTrip.timeStart}</strong>
               </div>
               <div className="summary-row">
                 <span>Số lượng ghế</span>
@@ -239,7 +282,15 @@ const DatVe = () => {
           </div>
           <div className="bar-right">
             <button className="btn-cancel" onClick={() => navigate(-1)}>Hủy</button>
-            <button className="btn-pay" onClick={handlePayment}>Thanh toán</button>
+            <button className="btn-pay" onClick={() => {
+              if (window.innerWidth < 992 && activeStep < 4) {
+                 setActiveStep(activeStep + 1);
+              } else {
+                 handlePayment();
+              }
+            }}>
+              {window.innerWidth < 992 && activeStep < 4 ? 'Tiếp tục' : 'Thanh toán'}
+            </button>
           </div>
         </div>
       </div>

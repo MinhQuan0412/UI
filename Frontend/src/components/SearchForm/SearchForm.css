@@ -1,208 +1,540 @@
-.search-form-container {
+.modern-search-card {
+  position: relative;
   background: white;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  padding: 30px;
+  border: 1px solid #0060C4;
+  border-radius: 12px;
+  width: 100%;
   max-width: 1000px;
   margin: 0 auto;
-  position: relative;
-  z-index: 10;
+  box-shadow: 0 4px 15px rgba(0, 96, 196, 0.1);
+  padding-bottom: 25px; 
 }
 
-.search-tabs {
-  display: flex;
-  gap: 30px;
-  margin-bottom: 25px;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 15px;
+.ms-card-inner {
+  padding: 20px 30px;
 }
 
-.radio-label {
+.ms-top-actions {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 500;
-  color: var(--text-gray);
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
+
+.ms-guide-link {
+  color: #0060C4;
+  font-size: 14px;
   cursor: pointer;
-  font-size: 16px;
+}
+
+.ms-guide-link:hover {
+  text-decoration: underline;
+}
+
+.ms-inputs-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  height: 80px;
+  background: white;
   position: relative;
 }
 
-.radio-label.active {
-  color: var(--primary);
-  font-weight: 600;
-}
-
-.radio-label input[type="radio"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--primary);
-}
-
-.search-inputs {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
-
-.input-group {
-  display: flex;
-  align-items: center;
-  background: var(--bg-white);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 8px;
-  flex: 1;
-}
-
-.location-group {
-  position: relative;
-  flex: 1.2;
-}
-
-.date-group {
-  flex: 0.8;
-}
-
-.input-field {
-  flex: 1;
-  padding: 5px 15px;
+.ms-input-box {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  padding: 0 20px;
+  height: 100%;
+  position: relative;
 }
 
-.input-field.disabled {
-  opacity: 0.5;
-  background-color: #FAFAFA;
-}
-
-.label {
+.ms-input-box label {
+  color: #666;
   font-size: 13px;
-  color: var(--text-gray);
+  font-weight: 500;
   margin-bottom: 4px;
 }
 
-.input-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.input-wrapper .icon {
-  color: var(--primary-light);
-  font-size: 18px;
-}
-
-.input-wrapper .origin-icon { color: var(--primary); }
-.input-wrapper .dest-icon { color: #E53935; } /* Đỏ để phân biệt nơi đến */
-
-.input-wrapper input {
+.ms-input-box input, .ms-input-box select {
   border: none;
   outline: none;
   font-size: 16px;
   font-weight: 600;
+  color: #333;
   width: 100%;
-  color: var(--text-dark);
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-.input-wrapper input::placeholder {
-  color: #BDBDBD;
-  font-weight: 500;
+.ms-input-box input::placeholder {
+  font-weight: 400;
+  color: #aaa;
 }
 
-.exchange-btn {
-  width: 40px;
-  height: 40px;
+.ms-box-left {
+  flex: 1.2;
+}
+
+.ms-box-right {
+  flex: 1.2;
+}
+
+.ms-date-box {
+  flex: 1;
+}
+
+.ms-ticket-box {
+  flex: 0.6;
+}
+
+.ms-divider {
+  width: 1px;
+  height: 60%;
+  background-color: #e0e0e0;
+}
+
+.ms-swap-btn-container {
+  width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+.ms-swap-btn {
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--secondary);
-  color: var(--primary);
+  background: white;
+  border: 1px solid #d9d9d9;
+  color: #0060C4;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  border: 1px solid #D6E4F0;
-  position: relative;
-  z-index: 2;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   transition: all 0.2s;
 }
 
-.exchange-btn:hover {
-  background: var(--primary);
-  color: white;
-  transform: rotate(180deg);
+.ms-swap-btn:hover {
+  background: #f1f7fd;
 }
 
-.search-action {
-  margin-top: 25px;
-  display: flex;
-  justify-content: center;
-}
-
-.btn-search {
-  background-color: var(--accent);
-  color: white;
-  font-size: 18px;
-  font-weight: 600;
-  padding: 15px 40px;
-  border-radius: 30px;
+.ms-date-value {
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
+}
+
+.ms-date-value span {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.ms-day-label {
+  font-weight: 400 !important;
+  color: #888 !important;
+}
+
+.ms-recent-searches {
+  margin-top: 25px;
+}
+
+.ms-recent-searches > span {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.ms-recent-pills {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.ms-pill {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  background: white;
+  transition: all 0.2s;
+}
+
+.ms-pill:hover {
+  border-color: #0060C4;
+  background-color: #f1f7fd;
+}
+
+.ms-pill strong {
+  font-size: 13px;
+  color: #333;
+}
+
+.ms-pill span {
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.ms-action-overlap {
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  display: flex;
   justify-content: center;
-  max-width: 300px;
-  box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
-  transition: all 0.3s;
 }
 
-.btn-search:hover {
-  background-color: #F57C00;
+.ms-search-submit {
+  background-color: #0060C4;
+  color: white;
+  border: none;
+  padding: 12px 60px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 96, 196, 0.3);
+  transition: all 0.2s;
+}
+
+.ms-search-submit:hover {
+  background-color: #004b9b;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+  box-shadow: 0 6px 15px rgba(0, 96, 196, 0.4);
 }
 
-/* Make it responsive */
+.sf-location-dropdown {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  width: 300px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  z-index: 20;
+}
+
+.sf-dropdown-title {
+  padding: 12px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  background: #f9f9f9;
+  border-bottom: 1px solid #eee;
+  border-radius: 8px 8px 0 0;
+}
+
+.sf-dropdown-list {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.sf-dropdown-list li {
+  padding: 12px 15px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.sf-dropdown-list li:hover {
+  background: #f1f7fd;
+  color: #0060C4;
+}
+
+.sf-loc-icon {
+  color: #0060C4;
+}
+
+/* Custom Calendar Overlay Styles */
+.fake-date-input {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  padding-top: 5px;
+  height: 100%;
+}
+
+.bb-calendar-overlay {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 320px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  z-index: 100;
+  overflow: hidden;
+}
+
+.bb-cal-desktop-only {
+  padding: 15px 15px 0 15px;
+}
+.bb-cal-desktop-only label {
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+}
+.bb-cal-display-box {
+  margin-top: 5px;
+  border: 1px solid #99c2ff;
+  border-radius: 6px;
+  padding: 10px 15px;
+  color: #333;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px #99c2ff;
+}
+
+.bb-cal-mobile-header {
+  display: none;
+}
+
+.bb-cal-body {
+  padding: 15px;
+}
+
+.bb-cal-month-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.bb-cal-month-nav button {
+  background: none; border: none; cursor: pointer; color: #888; font-size: 16px;
+}
+
+.bb-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  text-align: center;
+}
+
+.cal-head {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.cal-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  border: 1px solid #f5f5f5;
+  background: white;
+  color: #333;
+  position: relative;
+}
+
+.cal-cell.normal-date {
+  font-weight: 500;
+}
+
+.cal-cell:hover:not(.empty):not(.past-date) {
+  background: #f1f7fd;
+  color: #0060C4;
+}
+
+.cal-cell.past-date {
+  color: #ccc; /* Faded grey */
+  cursor: default;
+  background: #fafafa;
+}
+
+.cal-cell.is-today {
+  color: #0060C4;
+  font-weight: 700;
+}
+
+.today-dot {
+  position: absolute;
+  bottom: 4px;
+  width: 5px;
+  height: 5px;
+  background-color: #0060C4;
+  border-radius: 50%;
+}
+
+.cal-cell.active {
+  background: #f1f7fd !important; 
+  border: 1px solid #0060C4;
+  color: #0060C4 !important;
+  font-weight: 700;
+}
+
+.recent-title-center {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 10px;
+}
+
 @media (max-width: 900px) {
-  .search-inputs {
-    flex-direction: column;
-    width: 100%;
-    gap: 15px;
+  .modern-search-card {
+    padding-bottom: 25px;
   }
-  .input-group, .location-group, .date-group {
-    width: 100%;
-    flex: none;
+  
+  .ms-inputs-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+    padding: 0 15px;
+    gap: 0;
   }
-  .search-tabs {
-    flex-wrap: wrap;
-    gap: 15px;
+  
+  .ms-input-box {
+    height: 70px;
+    border: none !important;
+    padding: 10px 0;
+    width: auto !important;
   }
-  .search-form-container {
-    padding: 15px;
+  
+  .ms-box-left {
+    grid-column: 1;
+    grid-row: 1;
+    border-bottom: 1px solid #ebebeb !important;
   }
-  .exchange-btn {
-    transform: rotate(90deg);
+  
+  .ms-box-right {
+    grid-column: 2;
+    grid-row: 1;
+    border-bottom: 1px solid #ebebeb !important;
+    align-items: flex-end;
   }
-  .exchange-btn:hover {
-    transform: rotate(270deg);
+  
+  .ms-box-right input {
+    text-align: right;
   }
-}
+  
+  .ms-date-box {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  
+  .ms-ticket-box {
+    grid-column: 2;
+    grid-row: 2;
+    align-items: flex-end;
+  }
+  
+  .ms-ticket-box select {
+    text-align: right;
+    direction: ltr; /* Futa uses right alignment or left inside the right box, we use flex-end */
+  }
+  
+  .ms-divider {
+    display: none;
+  }
+  
+  .ms-swap-btn-container {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    position: absolute;
+    left: 50%;
+    top: 35px;
+    transform: translate(-50%, -50%);
+    width: 32px !important;
+    height: 32px !important;
+    z-index: 10;
+  }
+  
+  .ms-swap-btn {
+    width: 100%; height: 100%;
+    transform: none; /* Keeps it horizontal */
+    background: transparent;
+    border: 1px solid #eee;
+  }
 
-@media (max-width: 600px) {
-  .input-group {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 15px;
+  .recent-title-center {
+    text-align: center;
+    font-size: 16px;
+    color: #0060C4;
+    font-weight: 700;
+    margin-bottom: 15px;
   }
-  .input-field {
+
+  .ms-recent-pills {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Custom mobile calendar overrides */
+  .fake-date-input {
+    padding-top: 0;
+  }
+  
+  .bb-calendar-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
     width: 100%;
-    padding: 0 10px;
+    height: 100vh;
+    border-radius: 0;
+    background: #f5f5f5;
+    z-index: 2000;
   }
-  .location-group .exchange-btn {
-    align-self: center;
-    margin: -10px 0; /* Tighten up spacing between vertical inputs */
+  .bb-cal-desktop-only {
+    display: none;
   }
-  .exchange-btn {
-    transform: rotate(90deg);
+  .bb-cal-mobile-header {
+    display: flex;
+    background: #0060C4;
+    color: white;
+    padding: 15px 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bb-cal-back {
+    background: none; border: none; color: white; font-size: 20px; outline: none;
+  }
+  .bb-cal-title {
+    display: flex; flex-direction: column; text-align: center;
+  }
+  .bc-lbl { font-size: 13px; opacity: 0.9;}
+  .bc-val { font-size: 16px; font-weight: 600; margin-top: 2px;}
+  .bb-cal-return {
+    font-size: 14px; font-weight: 500;
+  }
+  .bb-cal-body {
+    background: white;
+    height: 100%;
+    padding-top: 20px;
+  }
+  .cal-cell {
+    border: none;
+    border-bottom: 1px solid #f5f5f5;
+    border-right: 1px solid #f5f5f5;
   }
 }
 

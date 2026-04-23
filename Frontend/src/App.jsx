@@ -30,6 +30,7 @@ import QuanLyChuyen from './pages/Admin/QuanLyChuyen/QuanLyChuyen';
 import QuanLyKhachHang from './pages/Admin/QuanLyNguoiDung/QuanLyKhachHang';
 import QuanLyNhanVien from './pages/Admin/QuanLyNguoiDung/QuanLyNhanVien';
 import QuanLyVe from './pages/Admin/QuanLyVe/QuanLyVe';
+import BaoCaoThongKe from './pages/Admin/BaoCaoThongKe/BaoCaoThongKe';
 
 function App() {
   return (
@@ -45,7 +46,6 @@ function App() {
           <Route path="/dang-ky" element={<DangKy />} />
           <Route path="/quen-mat-khau" element={<QuenMatKhau />} />
           <Route path="/tra-cuu-ve" element={<TraCuuVe />} />
-          <Route path="/hoa-don" element={<HoaDon />} />
           <Route path="/dat-ve" element={<DatVe />} />
           <Route path="/thanh-toan" element={<ThanhToan />} />
           <Route path="/tai-khoan" element={<TaiKhoan />} />
@@ -53,6 +53,9 @@ function App() {
           <Route path="/gioi-thieu" element={<GioiThieu />} />
           <Route path="/chinh-sach" element={<ChinhSach />} />
         </Route>
+        
+        {/* Isolated Routes */}
+        <Route path="/hoa-don" element={<HoaDon />} />
 
         {/* Admin Routes */}
         <Route path="/admin" element={<AdminLayout />}>
@@ -63,6 +66,7 @@ function App() {
           <Route path="khach-hang" element={<QuanLyKhachHang />} />
           <Route path="nhan-vien" element={<QuanLyNhanVien />} />
           <Route path="ve" element={<QuanLyVe />} />
+          <Route path="bao-cao" element={<BaoCaoThongKe />} />
         </Route>
       </Routes>
     </Router>

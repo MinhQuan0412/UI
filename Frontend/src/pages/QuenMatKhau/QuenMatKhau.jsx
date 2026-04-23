@@ -1,16 +1,39 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './QuenMatKhau.css';
 
 const QuenMatKhau = () => {
-  const [phoneOrEmail, setPhoneOrEmail] = useState('');
-  const [isSent, setIsSent] = useState(false);
+  const navigate = useNavigate();
+  const [step, setStep] = useState(1); // 1: Input Phone, 2: Reset Password, 3: Success
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleVerifyPhone = (e) => {
     e.preventDefault();
-    console.log("Gửi mã OTP đến:", phoneOrEmail);
-    // Giả lập gửi OTP thành công
-    setIsSent(true);
+    if (phoneNumber.trim().length < 10) {
+      setError('Số điện thoại không hợp lệ');
+      return;
+    }
+    setError('');
+    // Giả lập xác thực SDT thành công
+    setStep(2);
+  };
+
+  const handleResetPassword = (e) => {
+    e.preventDefault();
+    if (newPassword !== confirmPassword) {
+      setError('Mật khẩu xác nhận không khớp');
+      return;
+    }
+    if (newPassword.length < 6) {
+      setError('Mật khẩu phải từ 6 ký tự trở lên');
+      return;
+    }
+    setError('');
+    // Giả lập đổi mật khẩu thành công
+    setStep(3);
   };
 
   return (
@@ -18,35 +41,70 @@ const QuenMatKhau = () => {
       <div className="forgot-card">
         <h2 className="forgot-title">Quên Mật Khẩu</h2>
         
-        {!isSent ? (
+        {step === 1 && (
           <>
-            <p className="forgot-subtitle">Vui lòng nhập số điện thoại hoặc email đã đăng ký để tìm lại mật khẩu.</p>
-            <form onSubmit={handleSubmit} className="forgot-form">
+            <p className="forgot-subtitle">Vui lòng nhập số điện thoại đã đăng ký để xác thực.</p>
+            {error && <p className="error-text">{error}</p>}
+            <form onSubmit={handleVerifyPhone} className="forgot-form">
               <div className="form-group">
-                <label>Số điện thoại hoặc Email</label>
                 <input 
-                  type="text" 
-                  placeholder="Nhập SĐT / Email" 
-                  value={phoneOrEmail} 
-                  onChange={(e) => setPhoneOrEmail(e.target.value)} 
+                  type="tel" 
+                  placeholder="Nhập số điện thoại" 
+                  value={phoneNumber} 
+                  onChange={(e) => setPhoneNumber(e.target.value)} 
                   required 
+                  className="input-field"
                 />
               </div>
-              <button type="submit" className="btn-forgot-submit">Gửi Mã Khôi Phục</button>
+              <button type="submit" className="btn-forgot-submit">Xác thực số điện thoại</button>
             </form>
           </>
-        ) : (
+        )}
+
+        {step === 2 && (
+          <>
+            <p className="forgot-subtitle">Tạo mật khẩu mới cho tài khoản của bạn.</p>
+            {error && <p className="error-text">{error}</p>}
+            <form onSubmit={handleResetPassword} className="forgot-form">
+              <div className="form-group">
+                <input 
+                  type="password" 
+                  placeholder="Mật khẩu mới" 
+                  value={newPassword} 
+                  onChange={(e) => setNewPassword(e.target.value)} 
+                  required 
+                  className="input-field"
+                />
+              </div>
+              <div className="form-group">
+                <input 
+                  type="password" 
+                  placeholder="Xác nhận mật khẩu mới" 
+                  value={confirmPassword} 
+                  onChange={(e) => setConfirmPassword(e.target.value)} 
+                  required 
+                  className="input-field"
+                />
+              </div>
+              <button type="submit" className="btn-forgot-submit">Tạo Mật Khẩu Mới</button>
+            </form>
+          </>
+        )}
+
+        {step === 3 && (
           <div className="forgot-success">
             <div className="success-icon">✓</div>
-            <h3>Yêu cầu đã được gửi</h3>
-            <p>Vui lòng kiểm tra tin nhắn ({phoneOrEmail}) để nhận mã khôi phục mật khẩu. (Mô phỏng Frontend)</p>
-            <button className="btn-forgot-submit" onClick={() => setIsSent(false)}>Nhập lại</button>
+            <h3>Khôi phục thành công!</h3>
+            <p>Mật khẩu của bạn đã được cập nhật. Vui lòng đăng nhập lại với mật khẩu mới.</p>
+            <button className="btn-forgot-submit" onClick={() => navigate('/dang-nhap')}>Đến trang đăng nhập</button>
           </div>
         )}
 
-        <div className="forgot-footer">
-          <Link to="/dang-nhap">← Quay lại Đăng nhập</Link>
-        </div>
+        {step !== 3 && (
+          <div className="forgot-footer">
+            <Link to="/dang-nhap">← Quay lại Đăng nhập</Link>
+          </div>
+        )}
       </div>
     </div>
   );

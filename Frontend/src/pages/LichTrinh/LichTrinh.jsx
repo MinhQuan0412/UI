@@ -1,70 +1,110 @@
 import React from 'react';
 import './LichTrinh.css';
-import { FaMapMarkerAlt, FaSearch } from 'react-icons/fa';
-import { useNavigate } from 'react-router-dom';
-
-const mockSchedules = [
-  { id: 1, origin: 'TP. Hồ Chí Minh', destination: 'Đà Lạt', distance: '300KM', time: '8 Giờ', price: '250.000đ' },
-  { id: 2, origin: 'TP. Hồ Chí Minh', destination: 'Nha Trang', distance: '400KM', time: '9 Giờ', price: '200.000đ' },
-  { id: 3, origin: 'TP. Hồ Chí Minh', destination: 'Đà Nẵng', distance: '900KM', time: '17 Giờ', price: '450.000đ' },
-  { id: 4, origin: 'Hà Nội', destination: 'Sapa', distance: '320KM', time: '6 Giờ', price: '300.000đ' },
-  { id: 5, origin: 'Hà Nội', destination: 'Hải Phòng', distance: '120KM', time: '2 Giờ', price: '120.000đ' }
-];
+import { FaSearch, FaExchangeAlt } from 'react-icons/fa';
 
 const LichTrinh = () => {
-  const navigate = useNavigate();
+  const routesContext1 = [
+    { from: 'Binh Duong', to: 'Can Tho', type: 'Limousine', distance: '30km', time: '6 giờ', price: '60.000 ₫' },
+    { from: 'Dong Xoai ( Binh Phuoc) - Mien Dong', to: '', type: 'Limousine', distance: '70km', time: '3 giờ', price: '60.000 ₫' }
+  ];
+
+  const routesContext2 = [
+    { from: 'Mien Tay - Quan 1 - Vung Tau', to: '', type: '---', distance: '107km', time: '3 giờ', price: '140.000 ₫' },
+    { from: 'Mien Tay - Vung Tau', to: '', type: '---', distance: '113km', time: '4 giờ', price: '140.000 ₫' },
+    { from: 'Can Tho - Binh Duong', to: '', type: 'Limousine', distance: '30km', time: '6 giờ', price: '60.000 ₫' },
+    { from: 'Mien Dong - Dong Xoai ( Binh Phuoc)', to: '', type: 'Limousine', distance: '70km', time: '2 giờ', price: '60.000 ₫' }
+  ];
+
+  const routesContext3 = [
+    { from: 'Vung Tau - Mien Tay', to: '', type: '---', distance: '107km', time: '3 giờ', price: '140.000 ₫' },
+    { from: 'Vung Tau - Quan 1 - Mien Tay', to: '', type: '---', distance: '107km', time: '4 giờ', price: '140.000 ₫' },
+  ];
+
+  const routesContext4 = [
+    { from: 'Mien Tay - Duyen Hai', to: '', type: 'Limousine', distance: '10km', time: '5 giờ', price: '60.000 ₫' },
+    { from: 'Tra Vinh - Mien Tay', to: '', type: 'Limousine', distance: '3km', time: '4 giờ', price: '60.000 ₫' },
+  ];
 
   return (
     <div className="schedule-page fade-in">
-      <div className="schedule-banner">
-        <div className="container">
-          <h1>Lịch Trình Đang Hoạt Động</h1>
-          <p>Thông tin các tuyến xe, giá vé và thời gian di chuyển dự kiến</p>
+      <div className="schedule-container" style={{ marginTop: '30px' }}>
+        
+        {/* Search Bar */}
+        <div className="schedule-search-box">
+          <div className="search-input-group">
+            <FaSearch className="search-icon" />
+            <input type="text" placeholder="Nhập điểm đi" />
+          </div>
+          <div className="search-swap-icon">
+            <FaExchangeAlt />
+          </div>
+          <div className="search-input-group">
+            <FaSearch className="search-icon" />
+            <input type="text" placeholder="Nhập điểm đến" />
+          </div>
         </div>
-      </div>
-      
-      <div className="container schedule-content">
-        <div className="schedule-box">
-          <div className="schedule-search">
-            <input type="text" placeholder="Tìm kiếm nơi đi, nơi đến..." className="search-input" />
+
+        {/* Table Header */}
+        <div className="schedule-table-header">
+          <div className="col-route">Tuyến xe</div>
+          <div className="col-type">Loại xe</div>
+          <div className="col-distance">Quãng đường</div>
+          <div className="col-time">Thời gian hành trình</div>
+          <div className="col-price">Giá vé</div>
+        </div>
+
+        {/* Table Body / List */}
+        <div className="schedule-list">
+          {/* Card 1 */}
+          <div className="schedule-card">
+            {routesContext1.map((route, idx) => (
+             <div className="schedule-row" key={idx}>
+               <div className="col-route route-name">{route.to ? `${route.from}-${route.to}` : route.from}</div>
+               <div className="col-type">{route.type}</div>
+               <div className="col-distance">{route.distance}</div>
+               <div className="col-time">{route.time}</div>
+               <div className="col-price route-price">{route.price}</div>
+             </div>
+            ))}
           </div>
 
-          <div className="schedule-table-wrapper">
-            <table className="schedule-table">
-              <thead>
-                <tr>
-                  <th>Tuyến Xe</th>
-                  <th>Quãng Đường</th>
-                  <th>Thời Gian Chạy</th>
-                  <th>Giá Vé Cơ Bản</th>
-                  <th>Thao Tác</th>
-                </tr>
-              </thead>
-              <tbody>
-                {mockSchedules.map(route => (
-                  <tr key={route.id}>
-                    <td data-label="Tuyến Xe">
-                      <div className="route-name">
-                        <strong>{route.origin}</strong>
-                        <span className="arrow">→</span>
-                        <strong>{route.destination}</strong>
-                      </div>
-                    </td>
-                    <td data-label="Quãng Đường">{route.distance}</td>
-                    <td data-label="Thời Gian Chạy">{route.time}</td>
-                    <td data-label="Giá Vé Cơ Bản" className="price-col">{route.price}</td>
-                    <td data-label="Thao Tác">
-                      <button 
-                        className="btn-find-trip"
-                        onClick={() => navigate('/tim-chuyen')}
-                      >
-                        <FaSearch /> Tìm chuyến
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          {/* Card 2 */}
+          <div className="schedule-card">
+            {routesContext2.map((route, idx) => (
+             <div className="schedule-row" key={idx}>
+               <div className="col-route route-name">{route.to ? `${route.from}-${route.to}` : route.from}</div>
+               <div className="col-type">{route.type}</div>
+               <div className="col-distance">{route.distance}</div>
+               <div className="col-time">{route.time}</div>
+               <div className="col-price route-price">{route.price}</div>
+             </div>
+            ))}
+          </div>
+
+          {/* Card 3 */}
+          <div className="schedule-card">
+            {routesContext3.map((route, idx) => (
+             <div className="schedule-row" key={idx}>
+               <div className="col-route route-name">{route.to ? `${route.from}-${route.to}` : route.from}</div>
+               <div className="col-type">{route.type}</div>
+               <div className="col-distance">{route.distance}</div>
+               <div className="col-time">{route.time}</div>
+               <div className="col-price route-price">{route.price}</div>
+             </div>
+            ))}
+          </div>
+
+          {/* Card 4 */}
+          <div className="schedule-card">
+            {routesContext4.map((route, idx) => (
+             <div className="schedule-row" key={idx}>
+               <div className="col-route route-name">{route.to ? `${route.from}-${route.to}` : route.from}</div>
+               <div className="col-type">{route.type}</div>
+               <div className="col-distance">{route.distance}</div>
+               <div className="col-time">{route.time}</div>
+               <div className="col-price route-price">{route.price}</div>
+             </div>
+            ))}
           </div>
         </div>
       </div>

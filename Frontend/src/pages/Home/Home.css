@@ -1,202 +1,291 @@
 .container {
-  max-width: 1200px;
+  max-width: 1040px; /* Futa utilizes slightly smaller container for tightness */
   margin: 0 auto;
   padding: 0 20px;
 }
 
-/* Hero Section */
-.hero-section {
-  background: linear-gradient(135deg, var(--primary) 0%, #003b7a 100%);
-  height: 400px;
+.bb-home-page {
+  background-color: #f7f7f7;
+  padding-bottom: 60px;
+  min-height: 100vh;
+}
+
+/* Home page hero section without blue background, just holds the banner */
+.bb-hero-section {
+  background-color: #f7f7f7;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 25px 20px 0px 20px; /* Small space from the header */
+  position: relative;
+}
+
+.hero-banner-wrapper {
+  width: 100%;
+  max-width: 1100px;
+  aspect-ratio: 3 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 96, 196, 0.1);
+  display: flex;
+}
+
+.hero-bus-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.bb-commercial-filter {
+  filter: hue-rotate(190deg) saturate(1.2);
+}
+
+/* Search Overlay */
+.bb-search-section {
+  position: relative;
+  margin-top: 30px; /* Moved below the banner, NO OVERLAP */
+  z-index: 10;
+  margin-bottom: 50px;
+}
+
+.bb-section-title {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Promotions Grid */
+.bb-promotions {
+  padding: 40px 0;
+  background-color: transparent;
+}
+
+.promotions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.promo-card {
+  border-radius: 12px;
+  overflow: hidden;
+  height: 180px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+
+.promo-card:hover {
+  transform: translateY(-4px);
+}
+
+.promo-img {
+  width: 100%;
+  height: 100%;
+  background-color: #eee;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  overflow: hidden;
+  color: #999;
+  font-weight: bold;
 }
 
-.hero-section::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
-}
-
-.hero-content {
-  text-align: center;
-  color: white;
-  z-index: 1;
-  transform: translateY(-40px);
-}
-
-.hero-content h1 {
-  font-size: 42px;
-  font-weight: 700;
-  margin-bottom: 15px;
-  letter-spacing: -1px;
-}
-
-.hero-content p {
-  font-size: 18px;
-  opacity: 0.9;
-}
-
-/* Search Section (Overlapping) */
-.search-section {
-  margin-top: -100px;
-  margin-bottom: 60px;
-}
-
-/* Common Section Title */
-.section-title {
-  text-align: center;
-  font-size: 28px;
-  color: var(--primary-dark);
-  margin-bottom: 40px;
-  position: relative;
-}
-
-.section-title::after {
-  content: '';
-  display: block;
-  width: 60px;
-  height: 4px;
-  background-color: var(--accent);
-  margin: 15px auto 0;
-  border-radius: 2px;
-}
+.promo-1 .promo-img { background: url('https://storage.googleapis.com/futa-busline-cms-dev/343x137_3_a9b1c7dc4a/343x137_3_a9b1c7dc4a.png') center/cover; }
+.promo-2 .promo-img { background: url('https://storage.googleapis.com/futa-busline-cms-dev/343x137_2_c90ad73087/343x137_2_c90ad73087.png') center/cover; }
+.promo-3 .promo-img { background: url('https://storage.googleapis.com/futa-busline-cms-dev/343x137_a7eb977da4/343x137_a7eb977da4.png') center/cover; }
 
 /* Popular Routes Grid */
-.popular-routes {
+.bb-popular-routes {
   padding: 40px 0;
-  background-color: var(--bg-color);
+  background-color: #fffaf0; /* matching pale peach background for this section */
 }
 
-.routes-grid {
+.bb-routes-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: 20px;
 }
 
-.route-card {
+.bb-route-card {
   background: white;
-  border-radius: var(--radius-lg);
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column; /* Stack image and list vertically */
+  border: 1px solid #eee;
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.route-card:hover {
+.bb-route-card:hover {
   transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
 
-.route-image {
-  height: 180px;
+.route-thumbnail {
   width: 100%;
+  height: 160px;
+  background-color: #ccc;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
 }
 
-/* Placeholder gradients until actual images are added */
-.blue-gradient-1 { background: linear-gradient(120deg, #4D9AE6, #0060C4); }
-.blue-gradient-2 { background: linear-gradient(120deg, #74ebd5, #ACB6E5); }
-.blue-gradient-3 { background: linear-gradient(120deg, #89f7fe, #66a6ff); }
-
-.route-info {
-  padding: 20px;
-  text-align: center;
+.route-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+  z-index: 1;
 }
 
-.route-info h3 {
-  font-size: 18px;
-  color: var(--text-dark);
-  margin-bottom: 10px;
+.bb-route-card:hover .route-bg {
+  transform: scale(1.1);
 }
 
-.route-info .price {
-  color: #E53935;
-  font-weight: 700;
-  font-size: 18px;
-  margin-bottom: 15px;
-}
-
-.book-btn {
-  background-color: var(--primary);
+.route-thumb-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px 15px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
   color: white;
-  padding: 8px 25px;
-  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+
+.route-thumb-label {
+  font-size: 13px;
+  opacity: 0.9;
   font-weight: 500;
-  transition: background 0.2s;
+  text-transform: uppercase;
 }
 
-.book-btn:hover {
-  background-color: var(--primary-dark);
+.route-thumb-city {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
 }
 
-/* Features Section */
-.features-section {
+.route-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.route-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ebebeb;
+  padding: 15px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+.route-item:last-child {
+  border-bottom: none;
+}
+
+.route-item:hover {
+  background-color: #f9f9f9;
+}
+
+.route-item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.destination {
+  font-weight: 600;
+  color: #0060C4;
+  font-size: 15px;
+}
+
+.distance {
+  color: #777;
+  font-size: 13px;
+}
+
+.route-item-right {
+  display: flex;
+  align-items: center;
+}
+
+.price {
+  color: #333;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* BlueBus Stats Section */
+.bb-stats-section {
   padding: 60px 0;
-  background-color: white;
+  background-color: #fff;
+  margin-top: 40px;
 }
 
-.features-grid {
+.bb-stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 40px;
-}
-
-.feature-item {
   text-align: center;
-  padding: 20px;
 }
 
-.feature-icon {
+.stat-item {
+  padding: 24px;
+}
+
+.stat-icon {
   width: 80px;
   height: 80px;
-  background-color: var(--secondary);
-  color: var(--primary);
+  margin: 0 auto 20px;
   border-radius: 50%;
+  background-color: #E6F0FA;
+  color: #0060C4;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 32px;
-  margin: 0 auto 20px;
-  transition: transform 0.3s;
 }
 
-.feature-item:hover .feature-icon {
-  transform: scale(1.1);
-  background-color: var(--primary);
-  color: white;
+.stat-item h3 {
+  font-size: 36px;
+  color: #333;
+  margin-bottom: 8px;
 }
 
-.feature-item h3 {
-  font-size: 20px;
-  margin-bottom: 15px;
-  color: var(--primary-dark);
-}
-
-.feature-item p {
-  color: var(--text-gray);
-  line-height: 1.6;
+.stat-item p {
+  color: #666;
+  font-size: 16px;
 }
 
 /* RESPONSIVE */
 @media (max-width: 992px) {
-  .routes-grid, .features-grid {
+  .promotions-grid, .bb-stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 768px) {
-  .routes-grid, .features-grid {
+  .promotions-grid, .bb-routes-grid, .bb-stats-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
   }
-  .hero-content h1 {
-    font-size: 32px;
+  .bb-route-card {
+    flex-direction: column;
   }
-  .hero-section {
-    height: 300px;
+  .route-thumbnail {
+    width: 100%;
+    height: 160px;
   }
 }

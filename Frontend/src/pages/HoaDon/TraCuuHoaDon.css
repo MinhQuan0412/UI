@@ -1,0 +1,137 @@
+.invoice-card {
+  background-color: #d8d8d8;
+  border-radius: 20px;
+  padding: 35px 40px;
+  width: 450px;
+  max-width: 100%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.invoice-header-title {
+  color: #0060C4; 
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.input-group {
+  display: flex;
+  background: white;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.input-icon {
+  padding: 10px 15px;
+  background: #f1f1f1;
+  color: #888;
+  border-right: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+}
+
+.invoice-input {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+.invoice-input.full-width {
+  border-left: none;
+}
+
+.captcha-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.captcha-image {
+  background-color: #e6f3e6;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  letter-spacing: 5px;
+}
+
+.strike-line {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: brown;
+  transform: rotate(-5deg);
+}
+
+.strike-line.strike-2 {
+  background: darkgreen;
+  transform: rotate(15deg);
+}
+
+.refresh-captcha {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #555;
+}
+
+.invoice-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.btn-invoice-action {
+  background-color: #7b8cf6; 
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-invoice-action:hover {
+  background-color: #5c6bc0;
+}
+
+@media (max-width: 768px) {
+  .invoice-card {
+    width: 90%;
+    padding: 25px 20px;
+  }
+  .captcha-image span {
+    font-size: 22px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .invoice-card {
+    width: 95%;
+    padding: 20px 15px;
+  }
+  .captcha-image {
+    padding: 10px;
+    letter-spacing: 2px;
+  }
+  .captcha-image span {
+    font-size: 18px !important;
+  }
+  .btn-invoice-action {
+    width: 100%;
+  }
+}

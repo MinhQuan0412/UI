@@ -104,3 +104,287 @@
 
 .btn-edit:hover { background-color: #DBEAFE; }
 .btn-delete:hover { background-color: #FEE2E2; }
+
+/* -------------------------------------
+   GENERIC MODAL CSS FOR CRUD FORMS
+-------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  overflow: hidden;
+  animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #1E293B;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #64748B;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: #EF4444;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #475569;
+  font-size: 14px;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.modal-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  background: #F8FAFC;
+}
+
+.btn-cancel {
+  background: white;
+  border: 1px solid #CBD5E1;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: #475569;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: #F1F5F9;
+}
+
+.btn-submit {
+  background: #3B82F6;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background: #2563EB;
+}
+
+/* -------------------------------------
+   RESPONSIVE DESIGN FOR ALL ADMIN PAGES
+-------------------------------------- */
+@media (max-width: 1024px) {
+  .admin-page {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-page {
+    padding: 10px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+
+  .page-header h2 {
+    font-size: 18px;
+  }
+
+  /* Make sure forms/modals are full width */
+  .modal-content {
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  /* Force table headers to avoid squishing too much */
+  .admin-table th, .admin-table td {
+    padding: 10px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  
+  .action-btns {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Smaller mobile screens */
+  .form-group label {
+    font-size: 13px;
+  }
+  
+  .form-group input, 
+  .form-group select, 
+  .form-group textarea {
+    font-size: 13px;
+    padding: 8px;
+  }
+  
+  /* Flex direction utilities for nested forms on mobile */
+  .modal-body form > div[style*="display: flex"] {
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+}
+
+/* --- UNIVERSAL ADMIN MODULE RESPONSIVE FIXES --- */
+@media (max-width: 768px) {
+  /* Header filter bars & containers */
+  [class$="-header-actions"], [class*="-header-actions "] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 15px !important;
+  }
+  
+  /* Filter input groups */
+  [class$="-filters"], [class*="-filters "] {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  /* Various input elements */
+  [class$="-input"], [class*="-input "],
+  [class$="-select"], [class*="-select "],
+  [class$="-date"], [class*="-date "] {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  /* Stack table action buttons cleanly */
+  .action-btns {
+    display: flex;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  
+  .action-btns button {
+    width: 100%;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Standalone action buttons inside td */
+  td .btn-action {
+    display: block;
+    width: 100%;
+    margin-bottom: 5px;
+    margin-right: 0 !important;
+    text-align: center;
+  }
+  
+  td .btn-action:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* --- PAGINATION STYLES --- */
+.admin-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 10px 0;
+}
+
+.page-btn {
+  background: white;
+  border: 1px solid #CBD5E1;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.page-btn:hover:not(:disabled) {
+  background: #F1F5F9;
+  color: #1E293B;
+}
+
+.page-btn.active {
+  background: #1565C0;
+  color: white;
+  border-color: #1565C0;
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

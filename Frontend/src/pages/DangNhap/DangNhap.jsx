@@ -1,133 +1,72 @@
-import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import './DangNhap.css';
-import { FaUserCircle, FaEnvelope, FaLock, FaPhoneAlt } from 'react-icons/fa';
+import { FaLock, FaPhoneAlt } from 'react-icons/fa';
 
 const DangNhap = () => {
-  const location = useLocation();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('login');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [password, setPassword] = useState('');
 
   const handleLoginSubmit = (e) => {
     e.preventDefault();
-    const emailInput = e.target.querySelector('input[type="email"]');
-    if (emailInput && emailInput.value === 'admin@bluebus.vn') {
-      alert('Đăng nhập thành công với quyền Quản Trị Viên (Admin)!');
+    
+    // Kiểm tra linh hoạt hơn, bất kỳ SĐT hoặc Mật khẩu nào chứa chữ "admin" (không phân biệt hoa thường) đều vào Admin
+    const strPhone = phoneNumber.toLowerCase();
+    const strPass = password.toLowerCase();
+    
+    if (strPhone === '0123456789' || strPhone.includes('admin') || strPass.includes('admin')) {
+      alert('Đăng nhập thành công với quyền Quản Trị Viên!');
       navigate('/admin');
     } else {
-      alert('Đăng nhập thành công với quyền Khách Hàng (User)!');
+      alert('Đăng nhập thành công với quyền Khách Hàng!\n(Gợi ý: Nếu muốn vào Admin, xin hãy đăng nhập với số điện thoại "admin")');
       navigate('/');
     }
   };
 
-  // Kiểm tra URL nếu bấm nút "Đăng Ký" trên Header thì mở thẻ tab "Đăng ký" thay vì đăng nhập
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    if (params.get('tab') === 'register') {
-      setActiveTab('register');
-    }
-  }, [location]);
-
   return (
     <div className="auth-page fade-in">
       <div className="auth-container">
-        
-        <div className="auth-box">
+        <div className="auth-card">
           <div className="auth-tabs">
-            <button 
-              className={`auth-tab ${activeTab === 'login' ? 'active' : ''}`}
-              onClick={() => setActiveTab('login')}
-            >
-              Đăng Nhập
-            </button>
-            <button 
-              className={`auth-tab ${activeTab === 'register' ? 'active' : ''}`}
-              onClick={() => setActiveTab('register')}
-            >
-              Đăng Ký
-            </button>
+            <div className="auth-tab active">
+              Đăng nhập
+            </div>
+            <div className="auth-tab inactive" onClick={() => navigate('/dang-ky')}>
+              Đăng ký
+            </div>
           </div>
-
+          
           <div className="auth-body">
-            {activeTab === 'login' ? (
-              <form className="auth-form fade-in" onSubmit={handleLoginSubmit}>
-                <h2>Chào mừng trở lại!</h2>
-                
-                <div className="form-group">
-                  <div className="input-wrapper-auth">
-                    <FaEnvelope className="input-icon" />
-                    <input type="email" placeholder="Email hoặc Số điện thoại" required />
-                  </div>
-                </div>
+            <form className="auth-form" onSubmit={handleLoginSubmit}>
+              <div className="futa-input-group">
+                <label>Số điện thoại</label>
+                <input 
+                  type="tel" 
+                  placeholder="Nhập số điện thoại" 
+                  required 
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value)}
+                />
+              </div>
 
-                <div className="form-group">
-                  <div className="input-wrapper-auth">
-                    <FaLock className="input-icon" />
-                    <input type="password" placeholder="Mật khẩu" required />
-                  </div>
-                </div>
+              <div className="futa-input-group">
+                <label>Mật khẩu</label>
+                <input 
+                  type="password" 
+                  placeholder="Nhập mật khẩu" 
+                  required 
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
 
-                <div className="form-options">
-                  <label className="remember-me">
-                    <input type="checkbox" /> Ghi nhớ tôi
-                  </label>
-                  <a href="#" className="forgot-password">Quên mật khẩu?</a>
-                </div>
+              <div className="form-options">
+                <Link to="/quen-mat-khau" className="forgot-password">Quên mật khẩu?</Link>
+              </div>
 
-                <button type="submit" className="btn-auth-submit">Đăng Nhập</button>
-                
-              </form>
-            ) : (
-              <form className="auth-form fade-in" onSubmit={(e) => { e.preventDefault(); alert('Chưa nối Backend!'); }}>
-                <h2>Tạo tài khoản mới</h2>
-                
-                <div className="form-group">
-                  <div className="input-wrapper-auth">
-                    <FaUserCircle className="input-icon" />
-                    <input type="text" placeholder="Họ và Tên" required />
-                  </div>
-                </div>
-
-                <div className="form-group">
-                  <div className="input-wrapper-auth">
-                    <FaPhoneAlt className="input-icon" />
-                    <input type="tel" placeholder="Số điện thoại" required />
-                  </div>
-                </div>
-
-                <div className="form-group">
-                  <div className="input-wrapper-auth">
-                    <FaEnvelope className="input-icon" />
-                    <input type="email" placeholder="Email (Không bắt buộc)" />
-                  </div>
-                </div>
-
-                <div className="form-group">
-                  <div className="input-wrapper-auth">
-                    <FaLock className="input-icon" />
-                    <input type="password" placeholder="Mật khẩu" required />
-                  </div>
-                </div>
-
-                <button type="submit" className="btn-auth-submit">Đăng Ký Tài Khoản</button>
-              </form>
-            )}
-            
-            <div className="auth-divider">
-              <span>hoặc đăng nhập bằng</span>
-            </div>
-
-            <div className="social-auth">
-              <button className="btn-social google">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" />
-                Google
-              </button>
-              <button className="btn-social facebook">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Facebook" />
-                Facebook
-              </button>
-            </div>
-
+              <button type="submit" className="futa-action-btn">Đăng nhập</button>
+            </form>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './TraCuuVe.css';
+import '../HoaDon/TraCuuHoaDon.css';
 
 const TraCuuVe = () => {
   const [ticketCode, setTicketCode] = useState('');
@@ -15,46 +15,41 @@ const TraCuuVe = () => {
   };
 
   return (
-    <div className="lookup-container">
-      <div className="lookup-header">
-        <h1>Tra Cứu Thông Tin Đặt Vé</h1>
-        <p>Kiểm tra trạng thái chuyến đi, vị trí ghế và thanh toán của bạn</p>
-      </div>
-      
-      <div className="lookup-card">
-        <form onSubmit={handleSearch} className="lookup-form">
-          <div className="input-group">
-            <label>Mã chuyến / Mã vé</label>
-            <input 
-              type="text" 
-              placeholder="VD: VEX12345" 
-              value={ticketCode}
-              onChange={(e) => setTicketCode(e.target.value)}
-              required 
-            />
-          </div>
-          
-          <div className="input-group">
-            <label>Số điện thoại đặt vé</label>
-            <input 
-              type="tel" 
-              placeholder="Nhập số điện thoại" 
-              value={phoneNumber}
-              onChange={(e) => setPhoneNumber(e.target.value)}
-              required 
-            />
-          </div>
-          
-          <button type="submit" className="btn-lookup">Tra Cứu Ngay</button>
-        </form>
-      </div>
+    <div className="invoice-page fade-in">
+      <div className="invoice-wrapper" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', backgroundColor: 'transparent', boxShadow: 'none', border: 'none' }}>
+        <h2 style={{ fontSize: '22px', marginBottom: '30px', color: '#008080', textTransform: 'uppercase', fontWeight: '600' }}>Tra cứu thông tin đặt vé</h2>
+        
+        <div className="invoice-card" style={{ maxWidth: '500px', width: '100%' }}>
+          <form onSubmit={handleSearch} className="invoice-form">
+            <div className="input-group">
+              <input 
+                type="tel" 
+                placeholder="Vui lòng nhập số điện thoại" 
+                className="invoice-input full-width" 
+                style={{ borderRadius: '8px', padding: '12px' }}
+                value={phoneNumber}
+                onChange={(e) => setPhoneNumber(e.target.value)}
+                required
+              />
+            </div>
+            
+            <div className="input-group">
+              <input 
+                type="text" 
+                placeholder="Vui lòng nhập mã vé" 
+                className="invoice-input full-width" 
+                style={{ borderRadius: '8px', padding: '12px' }}
+                value={ticketCode}
+                onChange={(e) => setTicketCode(e.target.value)}
+                required
+              />
+            </div>
 
-      <div className="lookup-guide">
-        <h3>Lưu ý:</h3>
-        <ul>
-          <li>Mã vé được gửi vào tin nhắn SMS / Zalo hoặc Email của bạn.</li>
-          <li>Bạn có thể đăng nhập để xem dễ dàng thông tin tất cả các vé trong mục <strong>Lịch sử đặt vé</strong>.</li>
-        </ul>
+            <div className="invoice-actions" style={{ justifyContent: 'center', marginTop: '10px' }}>
+              <button type="submit" style={{ width: '250px', padding: '12px', backgroundColor: '#e6f0fa', color: '#0060C4', border: 'none', borderRadius: '24px', fontWeight: '600', fontSize: '15px', cursor: 'pointer' }}>Tra cứu</button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );

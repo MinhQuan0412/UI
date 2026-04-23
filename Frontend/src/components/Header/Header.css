@@ -1,6 +1,5 @@
 .header {
-  background-color: var(--bg-white);
-  box-shadow: var(--shadow-sm);
+  background-color: #0060C4;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -18,112 +17,208 @@
 .logo a {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  color: var(--primary);
+  color: white;
+  text-decoration: none;
 }
 
-.logo-icon {
-  font-size: 28px;
-}
-
-.logo-text {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
+.logo-img {
+  height: 45px;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .nav-menu ul {
   display: flex;
   gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.nav-menu a {
+.nav-menu a, .dropbtn {
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  font-size: 14px;
+  transition: opacity 0.2s;
+  padding: 8px 0;
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.nav-menu a:hover, .dropbtn:hover {
+  opacity: 1;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #fff;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.15);
+  z-index: 101;
+  border-radius: 8px;
+  top: 100%;
+  left: 0;
+  overflow: hidden;
+}
+
+.dropdown-content a {
+  color: #333;
+  padding: 14px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 14px;
+  text-transform: none;
   font-weight: 500;
-  color: var(--text-dark);
-  transition: color 0.2s;
-  padding: 5px 0;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-.nav-menu a:hover, .nav-menu a.active {
-  color: var(--primary);
+.dropdown-content a:hover {
+  background-color: #f1f5f9;
+  color: #0060C4;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
 }
 
 .auth-buttons {
   display: flex;
   align-items: center;
-  gap: 15px;
 }
 
-.btn-login {
+.btn-auth-combined {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: transparent;
-  color: var(--primary);
-  font-weight: 500;
-  font-size: 15px;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  transition: background 0.2s;
-}
-
-.btn-login:hover {
-  background: var(--secondary);
-}
-
-.btn-register {
-  background-color: var(--primary);
-  color: white;
-  font-weight: 500;
-  font-size: 15px;
+  background-color: white;
+  color: #0060C4;
+  font-weight: 600;
+  font-size: 14px;
   padding: 10px 20px;
-  border-radius: 20px;
-  transition: background 0.2s, transform 0.1s;
+  border-radius: 24px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.btn-register:hover {
-  background-color: var(--primary-dark);
+.btn-auth-combined:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-.btn-register:active {
-  transform: scale(0.98);
+.btn-auth-combined:active {
+  transform: translateY(0);
 }
 
 /* RESPONSIVE CHO MOBILE */
-@media (max-width: 768px) {
+.mobile-menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  margin-left: 15px;
+  padding: 0;
+  z-index: 105;
+}
+
+.mobile-menu-overlay {
+  display: none;
+}
+
+@media (max-width: 900px) {
   .header-container {
-    flex-wrap: wrap;
     justify-content: space-between;
+    position: relative;
     padding: 10px 15px;
-    gap: 10px;
   }
+
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1002;
+    margin-left: 0;
+  }
+  
+  .logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .auth-text {
+    display: none;
+  }
+  
+  .btn-auth-combined {
+    padding: 0;
+    border-radius: 50%;
+    background: transparent; /* Makes user icon transparent on mobile to match FUTA */
+    color: white;
+    box-shadow: none !important;
+  }
+
+  .desktop-icon-small {
+    width: 28px;
+    height: 28px;
+    color: #80bfff; /* lighter blue to match icon styling on dark background */
+  }
+
   .nav-menu {
-    order: 3;
-    width: 100%;
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100vh;
+    background: white;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+    z-index: 1001;
+    padding-top: 80px;
   }
+  
+  .nav-menu.open {
+    left: 0;
+  }
+
   .nav-menu ul {
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
+    gap: 0;
   }
-  .nav-menu a {
-    font-size: 14px;
-    padding: 5px 10px;
-    background: #f8f9fa;
-    border-radius: 4px;
+
+  .nav-menu li {
+    width: 100%;
+    border-bottom: 1px solid #eee;
   }
-  .logo-text {
-    font-size: 20px;
+
+  .nav-menu a, .dropbtn {
+    color: #333;
+    padding: 15px 25px;
+    display: block;
+    font-size: 15px;
+    opacity: 1;
   }
-  .auth-buttons {
-    gap: 8px;
+
+  .nav-menu a:hover, .dropbtn:hover {
+    background-color: #f1f7fd;
+    color: #0060C4;
   }
-  .btn-login {
-    font-size: 13px;
-    padding: 6px;
-  }
-  .btn-register {
-    font-size: 13px;
-    padding: 6px 12px;
+  
+  .mobile-menu-overlay {
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
   }
 }

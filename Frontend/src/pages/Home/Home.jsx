@@ -1,78 +1,180 @@
 import React from 'react';
 import SearchForm from '../../components/SearchForm/SearchForm';
 import './Home.css';
-import { FaTicketAlt, FaShieldAlt, FaMapMarkedAlt } from 'react-icons/fa';
+import { FaUsers, FaBus, FaMapMarkerAlt } from 'react-icons/fa';
 
 const Home = () => {
   return (
-    <div className="home-page fade-in">
-      {/* Hero Banner Section */}
-      <section className="hero-section">
-        <div className="hero-content">
-          <h1>Hành trình an toàn - Đặt vé nhanh chóng</h1>
-          <p>Hệ thống đặt vé xe trực tuyến BlueBus với hơn 100+ tuyến đường khắp cả nước.</p>
+    <div className="bb-home-page fade-in">
+      <section className="bb-hero-section">
+        <div className="hero-banner-wrapper">
+          <img 
+            src="/commercial_bus_banner_wide_new.png" 
+            alt="Blue Bus Banner" 
+            className="hero-bus-image"
+          />
         </div>
       </section>
 
       {/* Search Section overlapping the banner */}
-      <section className="search-section">
+      <section className="bb-search-section">
         <div className="container">
           <SearchForm />
         </div>
       </section>
 
-      {/* Popular Routes Section */}
-      <section className="popular-routes">
+      {/* Removed Promotions Section based on feedback */}
+
+      {/* POPULAR ROUTES SECTION */}
+      <section className="bb-popular-routes">
         <div className="container">
-          <h2 className="section-title">Tuyến Phổ Biến</h2>
-          <div className="routes-grid">
-            <div className="route-card">
-              <div className="route-image blue-gradient-1"></div>
-              <div className="route-info">
-                <h3>TP. Hồ Chí Minh - Đà Lạt</h3>
-                <p className="price">Từ 250.000đ</p>
-                <button className="book-btn">Đặt vé</button>
+          <h2 className="bb-section-title text-center" style={{ color: '#0060C4', marginBottom: '5px' }}>TUYẾN PHỔ BIẾN</h2>
+          <p className="text-center" style={{ color: '#555', marginBottom: '30px' }}>Được khách hàng tin tưởng và lựa chọn</p>
+          <div className="bb-routes-grid">
+            
+            {/* CARD 1 */}
+            <div className="bb-route-card">
+              <div className="route-thumbnail" onClick={() => window.location.href='/tim-chuyen'}>
+                <div className="route-bg" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&q=80&w=800')" }}></div>
+                <div className="route-thumb-overlay">
+                  <span className="route-thumb-label">Tuyến xe từ</span>
+                  <h3 className="route-thumb-city">Tp Hồ Chí Minh</h3>
+                </div>
+              </div>
+              <div className="route-list">
+                <a href="/tim-chuyen" className="route-item">
+                  <div className="route-item-left">
+                    <span className="destination">Đà Lạt</span>
+                    <span className="distance">310km - 8 giờ</span>
+                  </div>
+                  <div className="route-item-right">
+                    <span className="price">290.000đ</span>
+                  </div>
+                </a>
+                <a href="/tim-chuyen" className="route-item">
+                  <div className="route-item-left">
+                    <span className="destination">Cần Thơ</span>
+                    <span className="distance">172km - 3.5 giờ</span>
+                  </div>
+                  <div className="route-item-right">
+                    <span className="price">165.000đ</span>
+                  </div>
+                </a>
+                <a href="/tim-chuyen" className="route-item">
+                  <div className="route-item-left">
+                    <span className="destination">Long Xuyên</span>
+                    <span className="distance">209km - 4 giờ</span>
+                  </div>
+                  <div className="route-item-right">
+                    <span className="price">200.000đ</span>
+                  </div>
+                </a>
               </div>
             </div>
-            <div className="route-card">
-              <div className="route-image blue-gradient-2"></div>
-              <div className="route-info">
-                <h3>TP. Hồ Chí Minh - Nha Trang</h3>
-                <p className="price">Từ 200.000đ</p>
-                <button className="book-btn">Đặt vé</button>
+
+            {/* CARD 2 */}
+            <div className="bb-route-card">
+              <div className="route-thumbnail" onClick={() => window.location.href='/tim-chuyen'}>
+                <div className="route-bg" style={{ backgroundImage: "url('/dalat_route_card.png')" }}></div>
+                <div className="route-thumb-overlay">
+                  <span className="route-thumb-label">Tuyến xe từ</span>
+                  <h3 className="route-thumb-city">Đà Lạt</h3>
+                </div>
+              </div>
+              <div className="route-list">
+                <a href="/tim-chuyen" className="route-item">
+                  <div className="route-item-left">
+                    <span className="destination">Tp. Hồ Chí Minh</span>
+                    <span className="distance">305km - 8 giờ</span>
+                  </div>
+                  <div className="route-item-right">
+                    <span className="price">290.000đ</span>
+                  </div>
+                </a>
+                <a href="/tim-chuyen" className="route-item">
+                  <div className="route-item-left">
+                    <span className="destination">Đà Nẵng</span>
+                    <span className="distance">700km - 14 giờ</span>
+                  </div>
+                  <div className="route-item-right">
+                    <span className="price">430.000đ</span>
+                  </div>
+                </a>
+                <a href="/tim-chuyen" className="route-item">
+                  <div className="route-item-left">
+                    <span className="destination">Cần Thơ</span>
+                    <span className="distance">464km - 11 giờ</span>
+                  </div>
+                  <div className="route-item-right">
+                    <span className="price">445.000đ</span>
+                  </div>
+                </a>
               </div>
             </div>
-            <div className="route-card">
-              <div className="route-image blue-gradient-3"></div>
-              <div className="route-info">
-                <h3>Hà Nội - Sapa</h3>
-                <p className="price">Từ 300.000đ</p>
-                <button className="book-btn">Đặt vé</button>
+
+            {/* CARD 3 */}
+            <div className="bb-route-card">
+              <div className="route-thumbnail" onClick={() => window.location.href='/tim-chuyen'}>
+                <div className="route-bg" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&q=80&w=800')" }}></div>
+                <div className="route-thumb-overlay">
+                  <span className="route-thumb-label">Tuyến xe từ</span>
+                  <h3 className="route-thumb-city">Đà Nẵng</h3>
+                </div>
+              </div>
+              <div className="route-list">
+                <a href="/tim-chuyen" className="route-item">
+                  <div className="route-item-left">
+                    <span className="destination">Đà Lạt</span>
+                    <span className="distance">700km - 14 giờ</span>
+                  </div>
+                  <div className="route-item-right">
+                    <span className="price">290.000đ</span>
+                  </div>
+                </a>
+                <a href="/tim-chuyen" className="route-item">
+                  <div className="route-item-left">
+                    <span className="destination">Tp. Hồ Chí Minh</span>
+                    <span className="distance">990km - 20 giờ</span>
+                  </div>
+                  <div className="route-item-right">
+                    <span className="price">430.000đ</span>
+                  </div>
+                </a>
+                <a href="/tim-chuyen" className="route-item">
+                  <div className="route-item-left">
+                    <span className="destination">Nha Trang</span>
+                    <span className="distance">550km - 10 giờ</span>
+                  </div>
+                  <div className="route-item-right">
+                    <span className="price">245.000đ</span>
+                  </div>
+                </a>
               </div>
             </div>
+
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="features-section">
+      {/* STATS SECTION */}
+      <section className="bb-stats-section">
         <div className="container">
-          <h2 className="section-title">Tại sao chọn BlueBus?</h2>
-          <div className="features-grid">
-            <div className="feature-item">
-              <div className="feature-icon"><FaTicketAlt /></div>
-              <h3>Đặt Vé Dễ Dàng</h3>
-              <p>Chỉ với 3 bước đơn giản, bạn có thể mua vé ở bất cứ đâu.</p>
+          <h2 className="bb-section-title text-center">Chất lượng là danh dự</h2>
+          <div className="bb-stats-grid">
+            <div className="stat-item">
+              <div className="stat-icon"><FaUsers /></div>
+              <h3>20M+</h3>
+              <p>Hơn 20 triệu lượt khách</p>
             </div>
-            <div className="feature-item">
-              <div className="feature-icon"><FaShieldAlt /></div>
-              <h3>Thanh Toán An Toàn</h3>
-              <p>Hỗ trợ nhiều phương thức thanh toán an toàn và bảo mật.</p>
+            <div className="stat-item">
+              <div className="stat-icon"><FaMapMarkerAlt /></div>
+              <h3>500+</h3>
+              <p>Hơn 500 phòng vé, trạm trung chuyển</p>
             </div>
-            <div className="feature-item">
-              <div className="feature-icon"><FaMapMarkedAlt /></div>
-              <h3>100+ Tuyến Đường</h3>
-              <p>Mạng lưới rộng khắp, đáp ứng mọi nhu cầu di chuyển của bạn.</p>
+            <div className="stat-item">
+              <div className="stat-icon"><FaBus /></div>
+              <h3>1,000+</h3>
+              <p>Hơn 1,000 chuyến xe</p>
             </div>
           </div>
         </div>
